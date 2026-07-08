@@ -1,5 +1,6 @@
 from product import Product
 from product_manager import ProductManager
+from cart import Cart
 
 products = ProductManager( [
     Product("Laptop", 749.99, 2),
@@ -8,6 +9,15 @@ products = ProductManager( [
   
 products.add_product()
 
+products.display_info()
+
+print(products.total_value())
+
+items=Cart([])
+
+items.add_item(products)
+
+items.display_info()
 products.remove_product("Keyboard")
 
 prod_name=str(input("Enter the name of the product for which you are changing the quantity: "))
@@ -27,3 +37,5 @@ while prod_name != "":
     if n==0:
         print("This product is not available.")    
     prod_name=str(input("Enter the name of the product for which you are changing the quantity: "))
+
+print(items.total_value())
