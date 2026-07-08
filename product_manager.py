@@ -32,5 +32,14 @@ class ProductManager():
         for product in self.available_products:
             total+= product.price * product.quantity
         return f"The total value of the available products amounts to {total} $."
+    
+    def remove_product(self,name_for_del):
+        
+        for product in self.available_products:
+            if name_for_del==product.name:
+                self.available_products.remove(product)
+            else:
+                continue
+        return self.available_products
             
             
